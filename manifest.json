@@ -1,0 +1,40 @@
+{
+  "manifest_version": 2,
+  "name": "Screen Timer",
+  "version": "1.0",
+  "description": "10 minutes on your listed sites, then a 1 hour lock.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "webRequest",
+    "webRequestBlocking",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "common.js",
+      "background.js"
+    ],
+    "persistent": true
+  },
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "Screen Timer",
+    "default_icon": "icons/icon.png"
+  },
+  "web_accessible_resources": [
+    "blocked.html"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "screen-timer@local"
+    }
+  },
+  "icons": {
+    "128": "icons/icon.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}

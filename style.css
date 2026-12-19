@@ -1,0 +1,346 @@
+:root {
+  --bg: #010736;
+  --card: #0d1c42;
+  --panel: linear-gradient(135deg, #0d1c42 0%, #172c5c 100%);
+  --line: #22396f;
+  --text: #fcf1d0;
+  --muted: #d6cdb2;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --on-accent: #ffffff;
+  --lock: #f5b942;
+  --danger: #ef4444;
+  --stop: #8b1e1e;
+  --switch-bg: #111421;
+  --switch-border: #2a2f45;
+  --switch-icon: #e8e9ee;
+}
+
+:root[data-theme="light"] {
+  --bg: #fbf3dc;
+  --card: #ffffff;
+  --panel: linear-gradient(135deg, #ffffff 0%, #f5e9c6 100%);
+  --line: #e3d6b0;
+  --text: #0d1c42;
+  --muted: #3d4a6b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --lock: #b45309;
+  --danger: #dc2626;
+  --stop: #b91c1c;
+  --switch-bg: #ffffff;
+  --switch-border: var(--line);
+  --switch-icon: #9aa1b5;
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, "Segoe UI", sans-serif;
+}
+
+svg {
+  display: block;
+}
+
+.icon {
+  display: block;
+  flex: none;
+  background-color: currentColor;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
+.icon-sun {
+  mask-image: url("icons/sun.svg");
+}
+
+.icon-moon {
+  mask-image: url("icons/moon.svg");
+}
+
+.icon-lock {
+  mask-image: url("icons/lock.svg");
+}
+
+.icon-settings {
+  mask-image: url("icons/settings.svg");
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+button:hover {
+  background: var(--accent-hover);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.pill {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: var(--line);
+  color: var(--text);
+}
+
+.pill.paused {
+  color: var(--muted);
+}
+
+
+.sites {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.sites li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 8px;
+}
+
+.sites li.locked {
+  border-color: var(--lock);
+  background: color-mix(in srgb, var(--lock) 12%, var(--card));
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.time {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sites li.locked .time {
+  color: var(--lock);
+}
+
+.sites .track {
+  height: 6px;
+  margin-top: 10px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.sites .fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--accent);
+  transition: width 0.9s linear;
+}
+
+.sites li.locked .fill {
+  background: var(--lock);
+}
+
+body.paused .sites .fill {
+  background: var(--muted);
+}
+
+.caption {
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+button.remove,
+button.remove:hover {
+  background: none;
+  color: var(--muted);
+  padding: 2px 6px;
+}
+
+button.remove:hover {
+  color: var(--danger);
+}
+
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+}
+
+.icon-btn:hover {
+  background: var(--card);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.theme-toggle,
+.theme-toggle:hover {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 68px;
+  height: 34px;
+  padding: 0 2px;
+  border-radius: 99px;
+  border: 1px solid var(--switch-border);
+  background: var(--switch-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.theme-toggle .knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  transform: translateX(34px);
+  transition: transform 0.25s ease;
+}
+
+:root[data-theme="light"] .theme-toggle .knob {
+  transform: none;
+}
+
+.theme-toggle .t-sun,
+.theme-toggle .t-moon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--switch-icon);
+  transition: color 0.25s;
+}
+
+:root:not([data-theme="light"]) .theme-toggle .t-moon,
+:root[data-theme="light"] .theme-toggle .t-sun {
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle .knob {
+    transition: none;
+  }
+}
+
+
+.ring {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  margin: 0 auto;
+}
+
+.ring svg {
+  transform: rotate(-90deg);
+}
+
+.ring circle {
+  fill: none;
+  stroke-width: 10;
+}
+
+.ring .track {
+  stroke: var(--line);
+}
+
+.ring .bar {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.9s linear, stroke 0.3s;
+}
+
+.ring.locked .bar {
+  stroke: var(--lock);
+}
+
+.ring .center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.big {
+  font-size: 34px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+
+.stop-btn {
+  background: var(--stop);
+}
+
+.stop-btn:hover {
+  background: var(--danger);
+}
+
+.stop-btn.resume {
+  background: var(--accent);
+}
+
+.stop-btn.resume:hover {
+  background: var(--accent-hover);
+}
