@@ -35,13 +35,31 @@ async function activeSite() {
   return tab ? siteOf(tab.url, state.sites) : null;
 }
 
+function saveTimes() {
+  browser.storage.local.set({ used: state.used, blocked: state.blocked });
+}
+
+function isUsedUp(site) {
+  return (state.used[site] || 0) >= limitOf(site, state);
+}
+
+function lockSite(site, now) {
+  delete state.used[site];
+  state.blocked[site] = now + BLOCK_MS;
+  redirectLockedTabs();
+}
+
+function lockUsedUpSites() {
+  const usedUpSites = state.sites.filter(isUsedUp);
+  if (state.paused || !usedUpSites.length) return;
+  const now = Date.now();
+  for (const site of usedUpSites) lockSite(site, now);
+  saveTimes();
+}
+
 function addTime(site, now) {
   state.used[site] = (state.used[site] || 0) + TICK_MS;
-  if (state.used[site] >= LIMIT_MS) {
-    delete state.used[site];
-    state.blocked[site] = now + BLOCK_MS;
-    redirectLockedTabs();
-  }
+  if (isUsedUp(site)) lockSite(site, now);
 }
 
 async function tick() {
@@ -53,12 +71,13 @@ async function tick() {
     addTime(site, now);
     changed = true;
   }
-  if (changed) browser.storage.local.set({ used: state.used, blocked: state.blocked });
+  if (changed) saveTimes();
 }
 
 browser.storage.onChanged.addListener(changes => {
   for (const key in changes) state[key] = changes[key].newValue;
   if (changes.sites || changes.paused) redirectLockedTabs();
+  if (changes.limits || changes.paused) lockUsedUpSites();
 });
 
 browser.webRequest.onBeforeRequest.addListener(

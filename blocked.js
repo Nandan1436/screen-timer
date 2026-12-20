@@ -27,7 +27,7 @@ async function render() {
     title.textContent = "Timer stopped";
     message.textContent = "You can visit this site again.";
   } else if (locked) {
-    title.textContent = site ? `Your 10 minutes on ${site} are up` : "Your 10 minutes are up";
+    title.textContent = site ? `Your time on ${site} is up` : "Your time is up";
     message.textContent = "This site is locked for an hour. Go do something else.";
   } else {
     title.textContent = "Unlocked";

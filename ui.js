@@ -49,18 +49,19 @@ function showLocked(row, until) {
   row.fill.style.width = (1 - left / BLOCK_MS) * 100 + "%";
 }
 
-function showUnlocked(row, used) {
+function showUnlocked(row, usedMs, limitMs) {
+  const used = Math.min(usedMs, limitMs);
   row.li.className = "";
-  row.time.textContent = `${formatTime(LIMIT_MS - used)} left`;
-  row.caption.textContent = `${formatTime(used)} of ${formatTime(LIMIT_MS)} used`;
-  row.fill.style.width = (used / LIMIT_MS) * 100 + "%";
+  row.time.textContent = `${formatTime(limitMs - used)} left`;
+  row.caption.textContent = `${formatTime(used)} of ${formatTime(limitMs)} used`;
+  row.fill.style.width = (used / limitMs) * 100 + "%";
 }
 
 function updateRows(rows, state) {
   for (const site in rows) {
     const until = state.blocked[site] || 0;
     if (until > Date.now()) showLocked(rows[site], until);
-    else showUnlocked(rows[site], state.used[site] || 0);
+    else showUnlocked(rows[site], state.used[site] || 0, limitOf(site, state));
   }
   document.body.classList.toggle("paused", state.paused);
 }

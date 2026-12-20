@@ -1,14 +1,23 @@
-const LIMIT_MS = 10 * 60 * 1000;
-const BLOCK_MS = 60 * 60 * 1000;
-const TICK_MS = 1000;
+const SECOND_MS = 1000;
+const MINUTE_MS = 60 * SECOND_MS;
+const HOUR_MS = 60 * MINUTE_MS;
+
+const DEFAULT_LIMIT_MS = 10 * MINUTE_MS;
+const MIN_LIMIT_MS = MINUTE_MS;
+const MAX_LIMIT_MS = 24 * HOUR_MS - SECOND_MS;
+const BLOCK_MS = HOUR_MS;
+const TICK_MS = SECOND_MS;
 
 const DEFAULTS = {
   sites: [],
+  limits: {},
   used: {},
   blocked: {},
   paused: false,
   theme: "dark",
 };
+
+const limitOf = (site, state) => state.limits[site] || DEFAULT_LIMIT_MS;
 
 function normalizeSite(input) {
   try {
