@@ -1,5 +1,6 @@
 const list = document.getElementById("list");
 const empty = document.getElementById("empty");
+const pill = document.getElementById("pill");
 const form = document.getElementById("add");
 const siteInput = document.getElementById("site");
 const themeButton = document.getElementById("theme");
@@ -20,6 +21,7 @@ function showSites(sites) {
 async function render() {
   state = await browser.storage.local.get(DEFAULTS);
   updateRows(rows, state);
+  showStatus(pill, state.paused);
 }
 
 async function addSite(event) {
@@ -54,7 +56,7 @@ setupThemeToggle(themeButton);
 
 browser.storage.onChanged.addListener(changes => {
   if (changes.sites) showSites(changes.sites.newValue);
-  if (changes.sites || changes.limits) render();
+  if (changes.sites || changes.limits || changes.paused) render();
 });
 
 browser.storage.local.get(DEFAULTS).then(({ sites }) => {

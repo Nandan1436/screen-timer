@@ -88,6 +88,11 @@ function updateRows(rows, state) {
   document.body.classList.toggle("paused", state.paused);
 }
 
+function showStatus(pill, paused) {
+  pill.className = paused ? "pill paused" : "pill";
+  pill.textContent = paused ? "Stopped" : "Active";
+}
+
 function setupThemeToggle(button) {
   button.className = "theme-toggle";
   button.title = "Switch theme";

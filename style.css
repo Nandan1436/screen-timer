@@ -11,6 +11,8 @@
   --lock: #f5b942;
   --danger: #ef4444;
   --stop: #8b1e1e;
+  --status-active: #4ade80;
+  --status-stopped: #ff8a8a;
   --switch-bg: #111421;
   --switch-border: #2a2f45;
   --switch-icon: #e8e9ee;
@@ -28,6 +30,8 @@
   --lock: #b45309;
   --danger: #dc2626;
   --stop: #b91c1c;
+  --status-active: #166534;
+  --status-stopped: #991b1b;
   --switch-bg: #ffffff;
   --switch-border: var(--line);
   --switch-icon: #9aa1b5;
@@ -112,15 +116,16 @@ input:focus-visible {
 }
 
 .pill {
+  --status: var(--status-active);
   font-size: 11px;
   padding: 3px 8px;
   border-radius: 99px;
-  background: var(--line);
-  color: var(--text);
+  background: color-mix(in srgb, var(--status) 16%, transparent);
+  color: var(--status);
 }
 
 .pill.paused {
-  color: var(--muted);
+  --status: var(--status-stopped);
 }
 
 
