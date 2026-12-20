@@ -74,6 +74,18 @@ svg {
   mask-image: url("icons/settings.svg");
 }
 
+.icon-chevron-up {
+  mask-image: url("icons/chevron-up.svg");
+}
+
+.icon-chevron-down {
+  mask-image: url("icons/chevron-down.svg");
+}
+
+.icon-pencil {
+  mask-image: url("icons/pencil.svg");
+}
+
 button {
   font: inherit;
   cursor: pointer;
@@ -139,9 +151,9 @@ input:focus-visible {
 }
 
 .status {
+  --button-space: 5px;
   display: flex;
   align-items: center;
-  gap: 4px;
 }
 
 .name {
@@ -192,15 +204,45 @@ body.paused .sites .fill {
   font-variant-numeric: tabular-nums;
 }
 
-button.remove,
-button.remove:hover {
+.card-btn,
+.card-btn:hover {
+  position: relative;
   background: none;
   color: var(--muted);
-  padding: 2px 6px;
+  padding: 4px var(--button-space);
 }
 
-button.remove:hover {
+.time + .card-btn {
+  margin-left: var(--button-space);
+}
+
+.card-btn.edit:hover {
+  color: var(--accent);
+}
+
+.card-btn.remove:hover {
   color: var(--danger);
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+[data-tooltip]:hover::after,
+[data-tooltip]:focus-visible::after {
+  visibility: visible;
 }
 
 

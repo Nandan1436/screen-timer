@@ -1,6 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Screen Timer settings</title><link rel="icon" href="icons/icon.png"><link rel="stylesheet" href="style.css?v=5">
+<title>Screen Timer settings</title><link rel="icon" href="icons/icon.png"><link rel="stylesheet" href="style.css?v=11"><link rel="stylesheet" href="time-editor.css?v=1">
 <style>
   body { min-height: 100vh; display: grid; align-content: center; padding: 32px 16px; }
   main { width: 100%; max-width: 540px; margin: 0 auto; display: grid; gap: 12px; }
@@ -19,7 +19,7 @@
 </style></head>
 <body><main>
   <header class="panel"><img src="icons/icon.png" alt="">
-    <div><h1>Screen Timer</h1><div class="small">Each site gets 10 minutes, then locks for 1 hour.</div></div>
+    <div><h1>Screen Timer</h1><div class="small">Each site gets its own time, then locks for 1 hour.</div></div>
     <div class="tools"><button id="theme"></button></div></header>
   <section class="panel">
     <h2>Sites</h2>
@@ -30,5 +30,10 @@
     <p id="empty" class="small" hidden>No sites yet.</p>
   </section>
 </main>
-<script src="common.js"></script><script src="ui.js"></script><script src="options.js"></script>
+<div id="time-editor" class="time-editor" popover role="dialog" aria-labelledby="time-editor-title">
+  <h2 id="time-editor-title">Edit time limit</h2>
+  <div class="time-picker"></div>
+  <footer><button class="cancel" popovertarget="time-editor" popovertargetaction="hide">Cancel</button><button class="save">Save</button></footer>
+</div>
+<script src="common.js"></script><script src="ui.js"></script><script src="time-editor.js"></script><script src="options.js"></script>
 </body></html>

@@ -6,9 +6,20 @@ const ICON = {
   moon: icon("moon", 16),
   lock: icon("lock", 14),
   gear: icon("settings", 18),
+  up: icon("chevron-up", 18),
+  down: icon("chevron-down", 18),
+  pencil: icon("pencil", 15),
 };
 
-function createRow(site, onRemove) {
+function createButton(className, content, label) {
+  const button = document.createElement("button");
+  button.className = className;
+  button.innerHTML = content;
+  button.ariaLabel = label;
+  return button;
+}
+
+function createRow(site, { onRemove, setupEdit } = {}) {
   const li = document.createElement("li");
   li.innerHTML = `
     <div class="row"><span class="name"></span><span class="status"><span class="time"></span></span></div>
@@ -16,13 +27,20 @@ function createRow(site, onRemove) {
     <div class="caption small"></div>`;
   li.querySelector(".name").textContent = site;
 
+  const status = li.querySelector(".status");
+
+  if (setupEdit) {
+    const edit = createButton("card-btn edit", ICON.pencil, "Edit time limit for " + site);
+    edit.dataset.tooltip = "Edit time limit";
+    setupEdit(edit, site);
+    status.append(edit);
+  }
+
   if (onRemove) {
-    const remove = document.createElement("button");
-    remove.className = "remove";
-    remove.textContent = "✕";
-    remove.title = remove.ariaLabel = "Remove " + site;
+    const remove = createButton("card-btn remove", "✕", "Remove " + site);
+    remove.title = remove.ariaLabel;
     remove.onclick = () => onRemove(site);
-    li.querySelector(".status").append(remove);
+    status.append(remove);
   }
 
   return {
@@ -33,9 +51,9 @@ function createRow(site, onRemove) {
   };
 }
 
-function buildRows(list, sites, onRemove) {
+function buildRows(list, sites, actions) {
   const rows = {};
-  for (const site of sites) rows[site] = createRow(site, onRemove);
+  for (const site of sites) rows[site] = createRow(site, actions);
   list.replaceChildren(...Object.values(rows).map(row => row.li));
   return rows;
 }
