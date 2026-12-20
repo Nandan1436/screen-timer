@@ -16,7 +16,7 @@ async function render() {
   document.documentElement.dataset.theme = state.theme;
 
   const site = siteOf(from, state.sites);
-  const left = ((site && state.blocked[site]) || 0) - Date.now();
+  const left = site ? lockTimeLeft(site, state) : 0;
   const locked = left > 0;
 
   big.textContent = formatTime(left);
@@ -27,7 +27,7 @@ async function render() {
     title.textContent = "Timer stopped";
     message.textContent = "You can visit this site again.";
   } else if (locked) {
-    title.textContent = site ? `Your 10 minutes on ${site} are up` : "Your 10 minutes are up";
+    title.textContent = site ? `Your time on ${site} is up` : "Your time is up";
     message.textContent = "This site is locked for an hour. Go do something else.";
   } else {
     title.textContent = "Unlocked";

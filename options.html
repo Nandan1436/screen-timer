@@ -1,6 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Screen Timer settings</title><link rel="icon" href="icons/icon.png"><link rel="stylesheet" href="style.css?v=5">
+<title>Screen Timer settings</title><link rel="icon" href="icons/icon.png"><link rel="stylesheet" href="style.css?v=11"><link rel="stylesheet" href="time-editor.css?v=1">
 <style>
   body { min-height: 100vh; display: grid; align-content: center; padding: 32px 16px; }
   main { width: 100%; max-width: 540px; margin: 0 auto; display: grid; gap: 12px; }
@@ -8,6 +8,7 @@
   header.panel { border: 0; display: flex; align-items: center; gap: 14px; background: var(--panel); }
   header img { width: 52px; height: 52px; flex: none; }
   h1 { font-size: 26px; line-height: 1.2; margin: 0 0 4px; } h2 { font-size: 15px; margin: 0 0 2px; }
+  h1 .pill { vertical-align: middle; }
   section.panel { background: var(--card); }
   section .sites li { background: var(--bg); }
   form { display: flex; gap: 8px; margin-top: 14px; }
@@ -15,11 +16,17 @@
     border: 1px solid var(--line); border-radius: 8px; font: inherit; }
   input::placeholder { color: var(--muted); opacity: .8; }
   form button { height: 40px; padding: 0 16px; font-weight: 600; }
+  #remove-dialog { width: min(360px, calc(100vw - 32px)); padding: 20px; background: var(--card); color: var(--text);
+    border: 1px solid var(--line); border-radius: 16px; }
+  #remove-dialog::backdrop { background: rgba(0, 0, 0, .55); }
+  #remove-dialog h2 { font-size: 17px; margin-bottom: 6px; overflow-wrap: anywhere; }
+  #remove-dialog form { justify-content: flex-end; margin-top: 20px; }
+  #remove-dialog .keep { background: none; color: var(--text); border: 1px solid var(--line); }
   #empty { margin: 12px 0 0; }
 </style></head>
 <body><main>
   <header class="panel"><img src="icons/icon.png" alt="">
-    <div><h1>Screen Timer</h1><div class="small">Each site gets 10 minutes, then locks for 1 hour.</div></div>
+    <div><h1>Screen Timer <span id="pill" class="pill">Active</span></h1><div class="small">Each site gets its own time, then locks for 1 hour.</div></div>
     <div class="tools"><button id="theme"></button></div></header>
   <section class="panel">
     <h2>Sites</h2>
@@ -30,5 +37,15 @@
     <p id="empty" class="small" hidden>No sites yet.</p>
   </section>
 </main>
-<script src="common.js"></script><script src="ui.js"></script><script src="options.js"></script>
+<div id="time-editor" class="time-editor" popover role="dialog" aria-labelledby="time-editor-title">
+  <h2 id="time-editor-title">Edit time limit</h2>
+  <div class="time-picker"></div>
+  <footer><button class="cancel" popovertarget="time-editor" popovertargetaction="hide">Cancel</button><button class="save">Save</button></footer>
+</div>
+<dialog id="remove-dialog" aria-labelledby="remove-title" aria-describedby="remove-text">
+  <h2 id="remove-title"></h2>
+  <div id="remove-text" class="small">It will no longer be timed or locked, and its time limit will be forgotten.</div>
+  <form method="dialog"><button class="keep" autofocus>Cancel</button><button id="remove-confirm" class="stop-btn">Remove</button></form>
+</dialog>
+<script src="common.js"></script><script src="ui.js"></script><script src="time-editor.js"></script><script src="options.js"></script>
 </body></html>

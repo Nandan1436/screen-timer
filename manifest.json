@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "Screen Timer",
   "version": "1.0",
-  "description": "10 minutes on your listed sites, then a 1 hour lock.",
+  "description": "Limited time on your listed sites (10 minutes by default), then a 1 hour lock.",
   "permissions": [
     "tabs",
     "storage",

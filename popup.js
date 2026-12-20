@@ -16,8 +16,7 @@ function showSites(sites) {
 async function render() {
   const state = await browser.storage.local.get(DEFAULTS);
   updateRows(rows, state);
-  pill.className = "pill " + (state.paused ? "paused" : "");
-  pill.textContent = state.paused ? "Stopped" : "Active";
+  showStatus(pill, state.paused);
 }
 
 function openSettings() {
