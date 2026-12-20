@@ -98,10 +98,9 @@ blocked.html/js  Lock page
 style.css        Styles and color themes
 icons/           Extension icon and UI icons
 docs/            README screenshots
-tests/           Timer tests
 ```
 
-Run the timer tests with `node --test` (needs Node.js, no packages). After changing any file, click **Reload** on the add-on in `about:debugging`; refreshing the settings page does not update the background timer.
+After changing any file, click **Reload** on the add-on in `about:debugging`; refreshing the settings page does not update the background timer.
 
 Each site's browsing time is set on the Settings page. To change the default, edit `DEFAULT_LIMIT_MS` in `common.js`. To change the lock time, edit `BLOCK_MS` in the same file.
 
