@@ -14,10 +14,24 @@ const DEFAULTS = {
   used: {},
   blocked: {},
   paused: false,
+  pausedAt: 0,
   theme: "dark",
 };
 
 const limitOf = (site, state) => state.limits[site] || DEFAULT_LIMIT_MS;
+
+const lockTimeLeft = (site, state) => (state.blocked[site] || 0) - (state.pausedAt || Date.now());
+
+async function stopTimers() {
+  await browser.storage.local.set({ paused: true, pausedAt: Date.now() });
+}
+
+async function restartTimers() {
+  const { blocked, pausedAt } = await browser.storage.local.get(DEFAULTS);
+  const stoppedMs = pausedAt ? Date.now() - pausedAt : 0;
+  for (const site in blocked) blocked[site] += stoppedMs;
+  await browser.storage.local.set({ paused: false, pausedAt: 0, blocked });
+}
 
 function normalizeSite(input) {
   try {

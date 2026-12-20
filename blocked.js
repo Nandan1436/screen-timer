@@ -16,7 +16,7 @@ async function render() {
   document.documentElement.dataset.theme = state.theme;
 
   const site = siteOf(from, state.sites);
-  const left = ((site && state.blocked[site]) || 0) - Date.now();
+  const left = site ? lockTimeLeft(site, state) : 0;
   const locked = left > 0;
 
   big.textContent = formatTime(left);

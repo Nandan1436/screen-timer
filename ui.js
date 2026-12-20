@@ -58,12 +58,16 @@ function buildRows(list, sites, actions) {
   return rows;
 }
 
-function showLocked(row, until) {
-  const left = until - Date.now();
-  const unlockAt = new Date(until).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+function lockCaption(left, paused) {
+  if (paused) return `Lock paused with ${formatTime(left)} left`;
+  const unlockAt = new Date(Date.now() + left).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  return `Unlocks in ${formatTime(left)} (at ${unlockAt})`;
+}
+
+function showLocked(row, left, paused) {
   row.li.className = "locked";
   row.time.innerHTML = ICON.lock + "Locked";
-  row.caption.textContent = `Unlocks in ${formatTime(left)} (at ${unlockAt})`;
+  row.caption.textContent = lockCaption(left, paused);
   row.fill.style.width = (1 - left / BLOCK_MS) * 100 + "%";
 }
 
@@ -77,8 +81,8 @@ function showUnlocked(row, usedMs, limitMs) {
 
 function updateRows(rows, state) {
   for (const site in rows) {
-    const until = state.blocked[site] || 0;
-    if (until > Date.now()) showLocked(rows[site], until);
+    const lockLeft = lockTimeLeft(site, state);
+    if (lockLeft > 0) showLocked(rows[site], lockLeft, state.paused);
     else showUnlocked(rows[site], state.used[site] || 0, limitOf(site, state));
   }
   document.body.classList.toggle("paused", state.paused);
@@ -117,10 +121,10 @@ function setupStopButton(button) {
   button.onclick = async () => {
     const { paused } = await browser.storage.local.get(DEFAULTS);
     if (paused) {
-      await browser.storage.local.set({ paused: false });
+      await restartTimers();
     } else if (confirming) {
       confirming = false;
-      await browser.storage.local.set({ paused: true });
+      await stopTimers();
     } else {
       confirming = true;
       setTimeout(() => { confirming = false; render(); }, 4000);
