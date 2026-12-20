@@ -4,13 +4,16 @@ const form = document.getElementById("add");
 const siteInput = document.getElementById("site");
 const themeButton = document.getElementById("theme");
 const timeEditor = document.getElementById("time-editor");
+const removeDialog = document.getElementById("remove-dialog");
+const removeTitle = document.getElementById("remove-title");
+const removeButton = document.getElementById("remove-confirm");
 
 let state = DEFAULTS;
 let rows = {};
 
 function showSites(sites) {
   timeEditor.hidePopover();
-  rows = buildRows(list, sites, { onRemove: removeSite, setupEdit });
+  rows = buildRows(list, sites, { onRemove: confirmRemove, setupEdit });
   empty.hidden = sites.length > 0;
 }
 
@@ -32,6 +35,12 @@ async function removeSite(site) {
   const { sites, limits } = await browser.storage.local.get(DEFAULTS);
   delete limits[site];
   await browser.storage.local.set({ sites: sites.filter(s => s !== site), limits });
+}
+
+function confirmRemove(site) {
+  removeTitle.textContent = `Remove ${site}?`;
+  removeButton.onclick = () => removeSite(site);
+  removeDialog.showModal();
 }
 
 async function saveLimit(site, limitMs) {

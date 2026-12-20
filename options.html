@@ -15,6 +15,12 @@
     border: 1px solid var(--line); border-radius: 8px; font: inherit; }
   input::placeholder { color: var(--muted); opacity: .8; }
   form button { height: 40px; padding: 0 16px; font-weight: 600; }
+  #remove-dialog { width: min(360px, calc(100vw - 32px)); padding: 20px; background: var(--card); color: var(--text);
+    border: 1px solid var(--line); border-radius: 16px; }
+  #remove-dialog::backdrop { background: rgba(0, 0, 0, .55); }
+  #remove-dialog h2 { font-size: 17px; margin-bottom: 6px; overflow-wrap: anywhere; }
+  #remove-dialog form { justify-content: flex-end; margin-top: 20px; }
+  #remove-dialog .keep { background: none; color: var(--text); border: 1px solid var(--line); }
   #empty { margin: 12px 0 0; }
 </style></head>
 <body><main>
@@ -35,5 +41,10 @@
   <div class="time-picker"></div>
   <footer><button class="cancel" popovertarget="time-editor" popovertargetaction="hide">Cancel</button><button class="save">Save</button></footer>
 </div>
+<dialog id="remove-dialog" aria-labelledby="remove-title" aria-describedby="remove-text">
+  <h2 id="remove-title"></h2>
+  <div id="remove-text" class="small">It will no longer be timed or locked, and its time limit will be forgotten.</div>
+  <form method="dialog"><button class="keep" autofocus>Cancel</button><button id="remove-confirm" class="stop-btn">Remove</button></form>
+</dialog>
 <script src="common.js"></script><script src="ui.js"></script><script src="time-editor.js"></script><script src="options.js"></script>
 </body></html>
