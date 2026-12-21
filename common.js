@@ -5,7 +5,7 @@ const HOUR_MS = 60 * MINUTE_MS;
 const DEFAULT_LIMIT_MS = 10 * MINUTE_MS;
 const MIN_LIMIT_MS = MINUTE_MS;
 const MAX_LIMIT_MS = 24 * HOUR_MS - SECOND_MS;
-const BLOCK_MS = HOUR_MS;
+const BLOCK_MS = 30 * MINUTE_MS;
 const TICK_MS = SECOND_MS;
 
 const DEFAULTS = {
