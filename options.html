@@ -23,11 +23,21 @@
   #remove-dialog form { justify-content: flex-end; margin-top: 20px; }
   #remove-dialog .keep { background: none; color: var(--text); border: 1px solid var(--line); }
   #empty { margin: 12px 0 0; }
+  .rules { margin: 6px 0 0; padding-left: 18px; }
+  .rules li + li { margin-top: 4px; }
 </style></head>
 <body><main>
   <header class="panel"><img src="icons/icon.png" alt="">
-    <div><h1>Screen Timer <span id="pill" class="pill">Active</span></h1><div class="small">Each site gets its own time, then locks for 1 hour.</div></div>
+    <div><h1>Screen Timer <span id="pill" class="pill">Active</span></h1><div class="small">Spend less time on distracting sites.</div></div>
     <div class="tools"><button id="theme"></button></div></header>
+  <section class="panel">
+    <h2>How it works</h2>
+    <ul class="rules small">
+      <li>Each site gets its own browsing time. The default is 10 minutes, and you can edit it.</li>
+      <li>When a site's time is up, it locks for 30 minutes.</li>
+      <li>You can stop the timers whenever you need to. This also pauses any locks.</li>
+    </ul>
+  </section>
   <section class="panel">
     <h2>Sites</h2>
     <div class="small">Subdomains are included, e.g. youtube.com covers m.youtube.com.</div>
