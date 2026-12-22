@@ -391,3 +391,36 @@ body.paused .sites .fill {
 .stop-btn.resume:hover {
   background: var(--accent-hover);
 }
+
+.keep,
+.keep:hover {
+  background: none;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.stop-btn.confirming,
+[hidden] + .stop-card {
+  display: none;
+}
+
+.stop-card {
+  max-width: 360px;
+  margin: 8px auto 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  text-align: left;
+}
+
+.stop-card .small {
+  margin-top: 4px;
+}
+
+.stop-card .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}

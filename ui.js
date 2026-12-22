@@ -113,28 +113,49 @@ function setupThemeToggle(button) {
 }
 
 function setupStopButton(button) {
-  let confirming = false;
+  const card = document.createElement("div");
+  card.className = "stop-card";
+  card.hidden = true;
+  card.setAttribute("role", "group");
+  card.setAttribute("aria-label", "Stop all timers?");
+  card.innerHTML = `<strong>Stop all timers?</strong>
+    <div class="small">Your progress is saved. The time used on each site and any lock time left are kept exactly as they are. Locked sites can be visited while stopped. Everything continues from the same point when you restart.</div>
+    <div class="actions"><button class="keep">Cancel</button><button class="stop-btn">Stop timers</button></div>`;
+  button.after(card);
+  button.classList.add("stop-btn");
+  const [cancel, confirm] = card.querySelectorAll("button");
+
+  const showCard = open => {
+    card.hidden = !open;
+    button.classList.toggle("confirming", open);
+  };
 
   const render = async () => {
     const { paused } = await browser.storage.local.get(DEFAULTS);
-    button.className = paused ? "stop-btn resume" : "stop-btn";
-    if (paused) button.textContent = "Restart timer";
-    else if (confirming) button.textContent = "Click again to confirm stop";
-    else button.textContent = "Stop timers";
+    button.classList.toggle("resume", paused);
+    button.textContent = paused ? "Restart timer" : "Stop timers";
+    if (paused) showCard(false);
   };
 
   button.onclick = async () => {
     const { paused } = await browser.storage.local.get(DEFAULTS);
-    if (paused) {
-      await restartTimers();
-    } else if (confirming) {
-      confirming = false;
-      await stopTimers();
-    } else {
-      confirming = true;
-      setTimeout(() => { confirming = false; render(); }, 4000);
-    }
-    render();
+    if (paused) return restartTimers();
+    showCard(true);
+    cancel.focus();
+  };
+  cancel.onclick = () => {
+    showCard(false);
+    button.focus();
+  };
+  confirm.onclick = async () => {
+    await stopTimers();
+    showCard(false);
+    button.focus();
+  };
+  card.onkeydown = event => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    cancel.click();
   };
 
   browser.storage.onChanged.addListener(changes => {
