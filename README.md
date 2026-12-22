@@ -16,7 +16,7 @@ Time only counts while you are actually looking at the site. It pauses when you 
 - **Adjustable browsing time.** Pick anything from 1 minute to just under 24 hours. Each site has its own limit.
 - **Counts only active use.** The timer runs only while the site is the visible tab in the focused Firefox window.
 - **30-minute lock.** Open tabs on a locked site switch to a lock page, and new visits are redirected there until the 30 minutes are over.
-- **Emergency stop.** "Stop timers" turns off all counting and blocking. It needs two clicks, so it is not triggered by accident. "Restart timer" turns it back on, and any locks continue from where they stopped.
+- **Emergency stop.** "Stop timers" turns off all counting and blocking. It first shows a short note that your time used and locks are kept, and asks you to confirm. "Restart timer" turns it back on, and any locks continue from where they stopped.
 - **Dark and light themes,** switched with the sun/moon toggle.
 - **Private.** Everything is stored locally in Firefox. Nothing is sent anywhere.
 
@@ -68,7 +68,7 @@ A temporary add-on is removed when Firefox closes, so you would need to load it 
 3. Edit a site's time to change how long you can use it before it locks.
 4. Browse normally. The popup shows how much time each site has left.
 5. When a site's time is used up, it locks for 30 minutes. Other sites keep their own time.
-6. In an emergency, click **Stop timers** twice (in the popup or on the lock page). Click **Restart timer** when you are done.
+6. In an emergency, click **Stop timers** (in the popup or on the lock page), then **Stop timers** again on the note that appears. Click **Restart timer** when you are done.
 
 ## Good to know
 
