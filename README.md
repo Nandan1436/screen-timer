@@ -6,6 +6,13 @@
 
 <p align="center">Spend less time on distracting sites.</p>
 
+
+<p align="center">
+  <a href="https://addons.mozilla.org/addon/screen-timer/">
+    <img src="https://img.shields.io/badge/Firefox-Install%20Add--on-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Install Screen Timer from Firefox Add-ons">
+  </a>
+</p>
+
 A Firefox extension that limits time on distracting websites. Each site you add gets **10 minutes** of browsing by default, and you can change that in Settings. When the time is used up, that site is locked for **30 minutes**.
 
 Time only counts while you are actually looking at the site. It pauses when you switch tabs, close the tab, minimize Firefox, or switch to another app.
